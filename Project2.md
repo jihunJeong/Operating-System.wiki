@@ -198,7 +198,7 @@ char *getshmem(int pid)
   - execute <path> <stacksize>를 구현하기 위해 기존의 sh.c에 있던 `runcmd()` 를 이용합니다. 여기에 path를 넣어 원하는 프로그램을 실행하게 합니다. stacksise를 받을 때 만약 값이 있다면 exec2 함수를 값이 없다면 exec 함수를 실행하게 합니다. 이 때 실행한 프로그램의 종료를 기다리지 않고 pmanager 이어서 실행해야 하므로 execute 부분에 wait를 없애 바로 다시 `getcmd()` 함수를 실행시킵니다.
   - mimlim <pid> <limit> 를 위해 buf를 잘라서 얻은 `word[1], word[2]` 를 정수를 바꿔서 setmemorylimit system call을 호출해서 해결합니다.
   - exit 함수를 통해 pmanager 를 종료해야 하므로 기존에 돌고 있던 main 의 while 을 빠져나오는 `break;` 를 만들어 줍니다.
-- **Implement**<br>
+- **Implement**
   - buf의 내용을 공백으로 잘라서 보관
 <pre><code>
 while(i < len && buf[i] == ' ') ++i;
@@ -212,7 +212,9 @@ while(i < len && buf[i] == ' ') ++i;
        }
     }
     word[wcnt++][j] = 0;
-``` buf에 내용이 공백을 기준으로 word에 저장이 되는 것을 볼 수 있습니다. 이때 word[0]는 가장 처음 나오는 명령어가 됩니다.
+</code></pre>
+buf에 내용이 공백을 기준으로 word에 저장이 되는 것을 볼 수 있습니다. 이때 word[0]는 가장 처음 나오는 명령어가 됩니다.
+
   - Increase functions
 <pre><code>
 int increase(void)
@@ -228,6 +230,7 @@ int increase(void)
     return 0;
 }
 </code></pre>
+
   - Increase times
 <pre><code>
 case T_IRQ0 + IRQ_TIMER:
@@ -239,6 +242,7 @@ case T_IRQ0 + IRQ_TIMER:
       release(&tickslock);
     }
 </code></pre>
+
   - List View
 <pre><code>
 cprintf("NAME                       | PID | TIME (ms) | MEMORY (bytes) | MEMLIM (bytes)\n");
@@ -253,6 +257,7 @@ cprintf("NAME                       | PID | TIME (ms) | MEMORY (bytes) | MEMLIM 
       }
    }
 </code></pre>
+
   - Execute program
 <pre><code>
 else if(strcmp(word[0], "execute") == 0) {
@@ -270,6 +275,7 @@ if(stacksize == 0) {
     	exec2(ecmd->argv[0], ecmd->argv, stacksize);
     }
 </code></pre>
+
   - Exit
 <pre><code>
 else if(strcmp(word[0], "exit") == 0) {
